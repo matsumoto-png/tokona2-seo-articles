@@ -1,0 +1,24 @@
+name: 公開の確認
+on:
+  schedule:
+    - cron: "15 0 * * *"   # 毎日 9:15 JST
+    - cron: "0 3 * * *"    # 念のため 12:00 JST にも
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: wordpress
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: cd scripts && python wp_ops.py verify
+        env:
+          WP_USER: ${{ secrets.WP_USER }}
+          WP_APP_PASSWORD: ${{ secrets.WP_APP_PASSWORD }}
+      - if: always()
+        run: bash .github/workflows/_commit.sh "公開確認の結果を記録"

@@ -1,0 +1,20 @@
+name: 固定ブロックの取り出し（最初に1回）
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: wordpress
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: cd scripts && python extract_fixed.py
+        env:
+          WP_USER: ${{ secrets.WP_USER }}
+          WP_APP_PASSWORD: ${{ secrets.WP_APP_PASSWORD }}
+      - run: bash .github/workflows/_commit.sh "固定ブロックを基準記事から取り出し"

@@ -1,0 +1,24 @@
+name: 承認済みを予約投稿に
+on:
+  schedule:
+    - cron: "0 23 * * *"   # 毎日 8:00 JST
+    - cron: "0 11 * * *"   # 毎日 20:00 JST
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: wordpress
+jobs:
+  schedule:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: cd scripts && python wp_ops.py schedule
+        env:
+          WP_USER: ${{ secrets.WP_USER }}
+          WP_APP_PASSWORD: ${{ secrets.WP_APP_PASSWORD }}
+      - if: always()
+        run: bash .github/workflows/_commit.sh "予約投稿の結果を記録"

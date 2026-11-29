@@ -1,0 +1,24 @@
+{
+  "site": "https://tokona2.com",
+  "reference_slug": "shizuoka-hotelcleaning",
+  "reference_pref": "静岡県",
+  "category_slug": "column",
+  "publish_time_jst": "09:00",
+  "max_drafts_per_run": 7,
+  "cta_text": "まずはお気軽にお問い合わせ・無料見積もりをご活用ください。",
+  "title_format": "{pref}のホテル客室清掃会社をお探しの方へ｜株式会社tokonatsu",
+  "meta_description_format": "{pref}のホテル客室清掃なら株式会社tokonatsu。全国40棟・毎日5,000室の実績と、仕様書・定位置管理表・教育動画・再発防止策の仕組みで、{pref}内全域のホテル・旅館・民泊の清掃に対応します。",
+  "headings": {
+    "h2_trends": "{pref}エリアのホテル業界動向",
+    "h2_reasons": "{pref}のホテル客室清掃でtokonatsuが選ばれる理由",
+    "h3_reasons": ["①仕様書の作成", "②定位置管理表の運用", "③教育動画", "④不備の原因追求と再発防止策"],
+    "h2_areas": "{pref}で客室清掃可能なエリア・部屋数・業態",
+    "h3_areas": "{pref}内全域で客室清掃対応が可能です",
+    "h3_types": "{pref}で客室清掃が可能な業態・部屋数",
+    "h2_summary": "まとめ：{pref}のホテル客室清掃会社はtokonatsuにお任せください！"
+  },
+  "business_types": ["シティホテル", "ビジネスホテル", "リゾートホテル", "ブティックホテル", "カプセルホテル", "ラブホテル", "旅館", "民泊", "ゲストハウス", "ホステル", "グランピング", "コンテナホテル", "ウィークリーマンション", "マンスリーマンション", "サービスアパートメント", "学生寮"],
+  "company_figures": ["40棟", "5,000室", "1,000名"],
+  "length": {"total_min": 3000, "total_max": 3500, "intro_min": 250, "intro_max": 350, "trends_min": 550, "trends_max": 650, "summary_lead_max": 120},
+  "counts": {"spots_min": 5, "spots_max": 8, "trend_topics_min": 3, "trend_topics_max": 5, "market_types_min": 3, "market_types_max": 4, "areas_min": 7, "areas_max": 9}
+}
