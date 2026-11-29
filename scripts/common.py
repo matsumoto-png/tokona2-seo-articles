@@ -116,8 +116,13 @@ class WP:
     def update_post(self, post_id: int, body: dict):
         return self.request("POST", f"/wp/v2/posts/{post_id}", body=body)
 
-    def category_id(self, slug: str) -> int:
-        res = self.request("GET", "/wp/v2/categories", {"slug": slug}, auth=False)
-        if not res:
-            raise WPError(f"カテゴリ {slug} が見つかりません")
-        return res[0]["id"]
+    def public_post(self, slug: str):
+        res = self.request("GET", "/wp/v2/posts", {"slug": slug}, auth=False)
+        return res[0] if res else None
+
+    def reference_categories(self, slug: str) -> list[int]:
+        """基準記事（静岡県版）と同じカテゴリを使う。"""
+        post = self.public_post(slug)
+        if not post or not post.get("categories"):
+            raise WPError(f"基準記事 {slug} のカテゴリが取得できません")
+        return post["categories"]

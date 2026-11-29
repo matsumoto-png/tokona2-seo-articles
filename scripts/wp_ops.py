@@ -37,17 +37,25 @@ def entry_for(q: dict, slug: str) -> dict | None:
 
 
 def cmd_ping(wp: WP) -> int:
+    ref = wp.public_post(CONFIG["reference_slug"])
+    print("基準記事（公開側）:", ref["id"] if ref else "見つかりません",
+          "カテゴリ:", ref.get("categories") if ref else "-")
+    if not (wp.user and wp.app_password):
+        print("認証情報が未設定のため、ここまで（読み取りのみ）")
+        return 0
     me = wp.me()
-    print("接続OK:", me.get("slug"), "権限:", ",".join(me.get("roles", [])))
-    print("カテゴリID:", wp.category_id(CONFIG["category_slug"]))
-    ref = wp.find_post_by_slug(CONFIG["reference_slug"])
-    print("基準記事:", ref["id"] if ref else "見つかりません")
+    print("認証OK:", me.get("slug"), "権限:", ",".join(me.get("roles", [])))
+    raw = wp.find_post_by_slug(CONFIG["reference_slug"])
+    print("基準記事の原文:", "取得できる" if raw and raw.get("content", {}).get("raw") else "取得できない（権限不足）")
     return 0
 
 
 def cmd_drafts(wp: WP) -> int:
     q = load_queue()
-    cat = wp.category_id(CONFIG["category_slug"])
+    if not any(e["status"] == "ready" for e in q["items"]):
+        print("登録待ち（ready）の県はありません")
+        return 0
+    cats = wp.reference_categories(CONFIG["reference_slug"])
     problems, done = [], 0
     for e in q["items"]:
         if done >= CONFIG["max_drafts_per_run"]:
@@ -71,7 +79,7 @@ def cmd_drafts(wp: WP) -> int:
             continue
         existing = wp.find_post_by_slug(e["slug"])
         body = {"title": art["title"], "slug": art["slug"], "content": art["content"],
-                "excerpt": art["excerpt"], "status": "draft", "categories": [cat]}
+                "excerpt": art["excerpt"], "status": "draft", "categories": cats}
         if existing:
             if existing["id"] != e.get("post_id") or existing["status"] not in ("draft", "pending"):
                 problems.append(f"{e['pref']}: 同じスラッグの記事が既にあります（ID {existing['id']}、"
