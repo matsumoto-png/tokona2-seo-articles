@@ -1,0 +1,17 @@
+name: 投稿者を基準記事と同じにする
+on:
+  workflow_dispatch:
+concurrency: wordpress
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: cd scripts && python wp_ops.py fix-author
+        env:
+          WP_USER: ${{ secrets.WP_USER }}
+          WP_APP_PASSWORD: ${{ secrets.WP_APP_PASSWORD }}

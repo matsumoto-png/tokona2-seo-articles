@@ -56,6 +56,7 @@ def cmd_drafts(wp: WP) -> int:
         print("登録待ち（ready）の県はありません")
         return 0
     cats = wp.reference_categories(CONFIG["reference_slug"])
+    author = wp.reference_author(CONFIG["reference_slug"])
     problems, done = [], 0
     for e in q["items"]:
         if done >= CONFIG["max_drafts_per_run"]:
@@ -96,7 +97,8 @@ def cmd_drafts(wp: WP) -> int:
                 problems.append(f"{e['pref']}: アイキャッチを設定できませんでした（{ex}）")
         existing = wp.find_post_by_slug(e["slug"])
         body = {"title": art["title"], "slug": art["slug"], "content": art["content"],
-                "excerpt": art["excerpt"], "status": "draft", "categories": cats}
+                "excerpt": art["excerpt"], "status": "draft", "categories": cats,
+                "author": author}
         if media_id:
             body["featured_media"] = media_id
         if existing:
@@ -198,10 +200,23 @@ def cmd_verify(wp: WP) -> int:
     return 1 if problems else 0
 
 
+def cmd_fix_author(wp: WP) -> int:
+    """このシステムが作った未公開の記事（下書き・予約）の投稿者を、基準記事と同じにする。"""
+    q = load_queue()
+    author = wp.reference_author(CONFIG["reference_slug"])
+    for e in q["items"]:
+        if e.get("post_id") and e["status"] in ("draft", "scheduled"):
+            post = wp.get_post(e["post_id"])
+            if post["status"] in ("draft", "pending", "future") and post["author"] != author:
+                wp.update_post(e["post_id"], {"author": author})
+                print(f"投稿者を変更: {e['pref']} (ID {e['post_id']})")
+    return 0
+
+
 def main() -> int:
     cmd = sys.argv[1] if len(sys.argv) > 1 else ""
     fn = {"ping": cmd_ping, "drafts": cmd_drafts, "schedule": cmd_schedule,
-          "verify": cmd_verify}.get(cmd)
+          "verify": cmd_verify, "fix-author": cmd_fix_author}.get(cmd)
     if not fn:
         print(__doc__)
         return 2

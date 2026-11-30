@@ -147,6 +147,13 @@ class WP:
         res = self.request("GET", "/wp/v2/posts", {"slug": slug}, auth=False)
         return res[0] if res else None
 
+    def reference_author(self, slug: str) -> int:
+        """基準記事（静岡県版）と同じ投稿者（松本様）にする。「この記事を書いた人」に出るため。"""
+        post = self.public_post(slug)
+        if not post or not post.get("author"):
+            raise WPError(f"基準記事 {slug} の投稿者が取得できません")
+        return post["author"]
+
     def reference_categories(self, slug: str) -> list[int]:
         """基準記事（静岡県版）と同じカテゴリを使う。"""
         post = self.public_post(slug)
