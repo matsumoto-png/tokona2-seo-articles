@@ -12,6 +12,8 @@ GitHub Actions のプログラムが行う。記事のHTMLを Claude が直接�
      文字の県名だけを `find_and_replace_text` で差し替え、タイトルを「アイキャッチ_<県名>_<slug>」にして保存。
      ほかの要素（位置・色・サイズ・ロゴ）は変えない。保存後のサムネイルで県名と改行位置を目で確認してから
      PNG（1280×720）で書き出し、そのURLを `eyecatch_url` に入れる（URLは時間で切れるので、push の直前に書き出す）
+     県名だけを差し替えた複製の保存は、松本様の了承済み（2026-11-30）。それ以外の変更は保存前に確認を取る。
+     作った複製のデザインIDは queue.json の `eyecatch_design_id` に記録し、作り直さない
 3. `cd scripts && python article.py ../data/prefs/<slug>.json` を実行し、OK になるまで直す
    （NG のまま push しない。直せない県は status を `blocked`、note に理由を書いて飛ばす）
 4. OK の県だけ queue.json の status を `ready` にする
