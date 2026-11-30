@@ -6,6 +6,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+  issues: write
 concurrency: wordpress
 jobs:
   drafts:
@@ -22,3 +23,13 @@ jobs:
           WP_APP_PASSWORD: ${{ secrets.WP_APP_PASSWORD }}
       - if: always()
         run: bash .github/workflows/_commit.sh "下書き登録の結果を記録"
+      - name: 確認のお願いをIssueで送る（GitHubからメールが届く）
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -f build/notice.md ]; then
+            gh issue create --repo "${{ github.repository }}" \
+              --title "$(cat build/notice_title.txt)" --body-file build/notice.md \
+              --assignee matsumoto-png
+          fi

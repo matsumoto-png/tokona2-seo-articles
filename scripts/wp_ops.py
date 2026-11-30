@@ -22,6 +22,7 @@ from common import PREFS_DIR, QUEUE, ROOT, WP, WPError, load_json, save_json
 
 CONFIG = load_json(ROOT / "config.json")
 JST = timezone(timedelta(hours=9))
+OWNER = "matsumoto-png"
 
 
 def now_jst() -> datetime:
@@ -57,7 +58,7 @@ def cmd_drafts(wp: WP) -> int:
         return 0
     cats = wp.reference_categories(CONFIG["reference_slug"])
     author = wp.reference_author(CONFIG["reference_slug"])
-    problems, done = [], 0
+    problems, done, created = [], 0, []
     for e in q["items"]:
         if done >= CONFIG["max_drafts_per_run"]:
             break
@@ -116,11 +117,45 @@ def cmd_drafts(wp: WP) -> int:
                  preview=f"{wp.base}/?p={post['id']}&preview=true",
                  edit=f"{wp.base}/wp-admin/post.php?post={post['id']}&action=edit")
         done += 1
+        created.append({"pref": e["pref"], "id": post["id"], "edit": e["edit"], "preview": e["preview"],
+                        "eyecatch": bool(media_id)})
         print(f"下書き登録: {e['pref']} (ID {post['id']})")
     save_json(QUEUE, q)
+    write_notice(created, problems)
     for p in problems:
         print("NG", p)
     return 1 if problems else 0
+
+
+def write_notice(created: list[dict], problems: list[str]) -> None:
+    """確認依頼の文面を build/notice.md に書く（ワークフローがGitHubのIssueにし、メールで届く）。"""
+    if not created:
+        return
+    names = "・".join(c["pref"] for c in created)
+    lines = [
+        f"@{OWNER} 様",
+        "",
+        f"下書きを{len(created)}本登録しました。内容を確認して、問題がなければ **「レビュー待ち」にして保存** してください。",
+        "（毎日8:00と20:00に、レビュー待ちの記事を空いている日の朝9:00の予約投稿にします）",
+        "",
+        "| 県 | 確認（プレビュー） | 編集画面（ここでレビュー待ちに） | アイキャッチ |",
+        "|---|---|---|---|",
+    ]
+    for c in created:
+        lines.append(f"| {c['pref']} | [プレビュー]({c['preview']}) | [編集画面]({c['edit']}) | "
+                     f"{'あり' if c['eyecatch'] else '**なし（要確認）**'} |")
+    lines += ["", "**レビュー待ちにする手順**",
+              "1. 編集画面を開く",
+              "2. 右側の「投稿」タブ →「ステータス」の「下書き」を押す",
+              "3. 「レビュー待ち」を選び、右上の保存ボタンを押す（「公開」は押さない）",
+              "",
+              "直してほしいところがあれば、このIssueにコメントするか、Claudeに伝えてください。"]
+    if problems:
+        lines += ["", "**登録できなかった県**"] + [f"- {p}" for p in problems]
+    (ROOT / "build").mkdir(exist_ok=True)
+    (ROOT / "build" / "notice_title.txt").write_text(
+        f"【確認のお願い】下書き{len(created)}本（{names}）", encoding="utf-8")
+    (ROOT / "build" / "notice.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
 def next_free_slot(q: dict, now: datetime) -> datetime:
