@@ -7,6 +7,7 @@ from __future__ import annotations
 import base64
 import json
 import os
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -89,12 +90,20 @@ class WP:
             headers["Authorization"] = f"Basic {token}"
         req = urllib.request.Request(self._url(route, params), data=data,
                                      headers=headers, method=method)
-        try:
-            with urllib.request.urlopen(req, timeout=60) as r:
-                return json.loads(r.read().decode("utf-8"))
-        except urllib.error.HTTPError as e:
-            detail = e.read().decode("utf-8", "replace")[:500]
-            raise WPError(f"{method} {route} -> HTTP {e.code}: {detail}") from None
+        # 読み取り（GET）は通信の一時的な失敗に備えて3回まで試す。
+        # 書き込みは二重登録を避けるため1回だけ（失敗したら次回の実行で拾う）。
+        attempts = 3 if method == "GET" else 1
+        for i in range(attempts):
+            try:
+                with urllib.request.urlopen(req, timeout=60) as r:
+                    return json.loads(r.read().decode("utf-8"))
+            except urllib.error.HTTPError as e:
+                detail = e.read().decode("utf-8", "replace")[:500]
+                raise WPError(f"{method} {route} -> HTTP {e.code}: {detail}") from None
+            except (urllib.error.URLError, TimeoutError) as e:
+                if i == attempts - 1:
+                    raise WPError(f"{method} {route} -> 通信エラー: {e}") from None
+                time.sleep(20 * (i + 1))
 
     # --- よく使う操作 ---
     def me(self):
