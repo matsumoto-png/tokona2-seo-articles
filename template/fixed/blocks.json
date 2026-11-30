@@ -1,0 +1,8 @@
+{
+  "h2": "<!-- wp:heading -->\n<h2>{{TEXT}}</h2>\n<!-- /wp:heading -->",
+  "h3": "<!-- wp:heading {\"level\":3} -->\n<h3>{{TEXT}}</h3>\n<!-- /wp:heading -->",
+  "p": "<!-- wp:paragraph -->\n<p>{{TEXT}}</p>\n<!-- /wp:paragraph -->",
+  "list": "<!-- wp:list -->\n<ul>\n{{ITEMS}}\n</ul>\n<!-- /wp:list -->",
+  "li": "<li>{{TEXT}}</li>",
+  "reference_length": 2594
+}
