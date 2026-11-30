@@ -1,0 +1,23 @@
+name: 確認メールのテスト送信
+on:
+  workflow_dispatch:
+permissions:
+  issues: write
+jobs:
+  notice:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: |
+          cd scripts && python -c "
+          import wp_ops
+          wp_ops.write_notice([{'pref':'三重県','id':1207,'edit':'https://tokona2.com/wp-admin/post.php?post=1207&action=edit','preview':'https://tokona2.com/?p=1207&preview=true','eyecatch':True}],[])"
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh issue create --repo "${{ github.repository }}" \
+            --title "【テスト送信】$(cat build/notice_title.txt)" --body-file build/notice.md \
+            --assignee matsumoto-png
