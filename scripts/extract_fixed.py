@@ -5,6 +5,7 @@
   python scripts/extract_fixed.py --file raw.html # 手元のファイルから
 
 出力: template/fixed/
+  intro_tail.html    導入の2段落目以降（読者への呼びかけ）
   reasons.html       「選ばれる理由」H2の本文〜H3×4（見出しH2は含めない）
   types.html         「業態・部屋数」H3の本文（見出しH3は含めない）
   summary_tail.html  「まとめ」の2段落目以降（CTA・バナー含む）
@@ -111,6 +112,11 @@ def main() -> int:
     def join(a: int, b: int) -> str:
         return "\n\n".join(x["html"] for x in blocks[a:b])
 
+    # 導入：1段落目は県ごと、2段落目以降（読者への呼びかけ）は固定
+    intro_blocks = blocks[:i_trends]
+    if len(intro_blocks) < 2:
+        raise SystemExit("導入の段落が想定より少ないです")
+    intro_tail = "\n\n".join(x["html"] for x in intro_blocks[1:])
     reasons = join(i_reasons + 1, i_areas)
     types = join(i_types + 1, i_summary)
     summary_blocks = blocks[i_summary + 1:]
@@ -148,6 +154,7 @@ def main() -> int:
 
     FIXED_DIR.mkdir(parents=True, exist_ok=True)
     (FIXED_DIR / "reference_raw.html").write_text(raw, encoding="utf-8")
+    (FIXED_DIR / "intro_tail.html").write_text(to_template(intro_tail, pref), encoding="utf-8")
     (FIXED_DIR / "reasons.html").write_text(to_template(reasons, pref), encoding="utf-8")
     (FIXED_DIR / "types.html").write_text(to_template(types, pref), encoding="utf-8")
     (FIXED_DIR / "summary_tail.html").write_text(to_template(summary_tail, pref), encoding="utf-8")
@@ -156,7 +163,7 @@ def main() -> int:
 
     # 固定ブロックに他県名・基準県の地名が残っていないか（人の確認用に表示）
     leftovers = []
-    for name in ("reasons.html", "types.html", "summary_tail.html"):
+    for name in ("intro_tail.html", "reasons.html", "types.html", "summary_tail.html"):
         txt = text_of((FIXED_DIR / name).read_text(encoding="utf-8"))
         for p in PREFECTURES:
             if p[:-1] in txt and p != "北海道":

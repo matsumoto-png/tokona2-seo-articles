@@ -29,10 +29,10 @@ SAMPLE = {
     "spots": ["伊勢神宮", "鳥羽", "志摩", "熊野古道", "鈴鹿"],
     "trend_topics": ["a", "b", "c"],
     "market_types": ["都市型ビジネス", "観光リゾート", "温泉旅館"],
-    "intro": ["三重県は人口約170万人、延べ宿泊者数は約900万人泊。伊勢神宮、鳥羽、志摩、熊野古道、鈴鹿などがあります。" + "あ" * 220],
-    "trends": ["市場は都市型ビジネス、観光リゾート、温泉旅館に分かれます。" + "い" * 570],
+    "intro": ["三重県は人口約170万人、延べ宿泊者数は約900万人泊。伊勢神宮、鳥羽、志摩、熊野古道、鈴鹿などがあります。" + "あ" * 180],
+    "trends": ["市場は都市型ビジネス、観光リゾート、温泉旅館に分かれます。" + "い" * 470],
     "areas": ["津市", "四日市市", "伊勢市", "鳥羽市・志摩市", "鈴鹿市・亀山市", "松阪市", "名張市・伊賀市"],
-    "summary_lead": "三重県は近畿・中部の結節点にある宿泊市場です。",
+    "summary_lead": "三重県は近畿・中部の結節点にある宿泊市場です。" + "う" * 90,
     "allowed_other_prefs": [],
 }
 
@@ -73,6 +73,9 @@ with tempfile.TemporaryDirectory() as tmp:
     expect("禁止表現を検出", any("使ってはいけない" in p for p in article.check_data(bad)))
     art2 = dict(art); art2["content"] = art["content"].replace("<h3", "<h4", 1).replace("</h3>", "</h4>", 1)
     expect("見出しのずれを検出", any("見出し" in p for p in article.check_article(d, art2)))
+    bad = copy.deepcopy(SAMPLE); bad["areas"][3] = "鳥羽市（津市寄りの海岸）"
+    expect("かっこ内の地名は重複扱いしない", not any("重複" in p for p in article.check_data(bad)))
+    expect("出典の行を自動で作る", "参照：試験用（2025年）、観光庁「宿泊旅行統計調査」（2024年）" in art["content"])
     expect("東京都の『京都』誤検知なし",
            article.other_prefs_in("東京都から", "東京都", []) == [])
 

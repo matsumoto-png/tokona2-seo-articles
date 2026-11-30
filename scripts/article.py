@@ -130,13 +130,13 @@ def check_data(d: dict) -> Problems:
     n = plain_len(d["trends"])
     if not L["trends_min"] <= n <= L["trends_max"]:
         pr.add(f"業界動向の文字数が {n} 字です（{L['trends_min']}〜{L['trends_max']}字）")
-    if len(d["summary_lead"]) > L["summary_lead_max"]:
-        pr.add(f"まとめの一言が長すぎます（{len(d['summary_lead'])}字、{L['summary_lead_max']}字まで）")
+    if not L["summary_lead_min"] <= len(d["summary_lead"]) <= L["summary_lead_max"]:
+        pr.add(f"まとめの冒頭段落が {len(d['summary_lead'])} 字です（{L['summary_lead_min']}〜{L['summary_lead_max']}字）")
 
     # 対応エリア：先頭は県庁所在地、市町村の重複なし
     if d["areas"] and not d["areas"][0].startswith(CAPITALS[pref]):
         pr.add(f"対応エリアの先頭は県庁所在地（{CAPITALS[pref]}）にしてください")
-    towns = [t.strip() for a in d["areas"] for t in a.split("・")]
+    towns = [t for a in d["areas"] for t in area_towns(a)]
     dup = sorted({t for t in towns if towns.count(t) > 1})
     if dup:
         pr.add(f"対応エリアで市町村が重複しています: {'、'.join(dup)}")
@@ -160,6 +160,22 @@ def fill(skel: str, text: str) -> str:
     return skel.replace("{{TEXT}}", htmlmod.escape(text, quote=False))
 
 
+def source_line(d: dict) -> str:
+    """業界動向の最後に置く出典の行（静岡県版の「参照：…」と同じ形）。"""
+    seen, items = set(), []
+    for f in d["facts"].values():
+        if f and f["source"] not in seen:
+            seen.add(f["source"])
+            items.append(f"{f['source']}（{f['year']}）")
+    return "参照：" + "、".join(items)
+
+
+def area_towns(area: str) -> list[str]:
+    """『鳥羽市・志摩市（伊勢志摩・答志島）』→ ['鳥羽市', '志摩市']（かっこ内の見どころは除く）"""
+    head = re.split(r"[（(]", area, maxsplit=1)[0]
+    return [t.strip() for t in head.split("・") if t.strip()]
+
+
 def build(d: dict) -> dict:
     fmt = json.loads((FIXED_DIR / "blocks.json").read_text(encoding="utf-8"))
     pref = d["pref"]
@@ -170,8 +186,10 @@ def build(d: dict) -> dict:
 
     parts = []
     parts += [fill(fmt["p"], p) for p in d["intro"]]
+    parts.append(fixed("intro_tail.html"))
     parts.append(fill(fmt["h2"], H["h2_trends"].format(pref=pref)))
     parts += [fill(fmt["p"], p) for p in d["trends"]]
+    parts.append(fill(fmt["p"], source_line(d)))
     parts.append(fill(fmt["h2"], H["h2_reasons"].format(pref=pref)))
     parts.append(fixed("reasons.html"))
     parts.append(fill(fmt["h2"], H["h2_areas"].format(pref=pref)))
