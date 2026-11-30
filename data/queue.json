@@ -5,11 +5,14 @@
       "order": 1,
       "pref": "三重県",
       "slug": "mie-hotelcleaning",
-      "status": "ready",
-      "post_id": null,
+      "status": "draft",
+      "post_id": 1207,
       "publish_date": null,
       "note": "",
-      "eyecatch_design_id": "DAHcYaIjulk"
+      "eyecatch_design_id": "DAHcYaIjulk",
+      "eyecatch_media_id": 1206,
+      "preview": "https://tokona2.com/?p=1207&preview=true",
+      "edit": "https://tokona2.com/wp-admin/post.php?post=1207&action=edit"
     },
     {
       "order": 2,
