@@ -148,6 +148,9 @@ def check_data(d: dict) -> Problems:
     for w in FORBIDDEN:
         if w in variable:
             pr.add(f"使ってはいけない表現があります: {w}")
+    url = d.get("eyecatch_url")
+    if url is not None and not str(url).startswith("https://export-download.canva.com/"):
+        pr.add("eyecatch_url は Canva から書き出したURL（https://export-download.canva.com/...）にしてください")
     if re.search(r"<[a-zA-Z/]", variable):
         pr.add("県データにHTMLタグが含まれています（文章だけにしてください）")
     return pr

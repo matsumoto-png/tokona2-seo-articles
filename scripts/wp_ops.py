@@ -77,9 +77,28 @@ def cmd_drafts(wp: WP) -> int:
             problems.append(f"{e['pref']}: " + " / ".join(pr))
             e["status"], e["note"] = "blocked", "チェック不合格: " + " / ".join(pr)[:300]
             continue
+        # アイキャッチ（Canvaから書き出した画像のURLがあれば、メディアに上げて設定）
+        media_id = e.get("eyecatch_media_id")
+        if d.get("eyecatch_url") and not media_id:
+            try:
+                req = urllib.request.Request(d["eyecatch_url"], headers={"User-Agent": "tokona2-seo-articles/1.0"})
+                with urllib.request.urlopen(req, timeout=120) as r:
+                    img = r.read()
+                if len(img) < 10_000 or not (img[:8] == b"\x89PNG\r\n\x1a\n" or img[:3] == b"\xff\xd8\xff"):
+                    raise ValueError("画像ではないファイルです")
+                ext = "png" if img[:4] == b"\x89PNG" else "jpg"
+                media = wp.upload_media(img, f"{e['slug']}.{ext}",
+                                        alt=f"{d['pref']}のホテル清掃はtokonatsuにお任せください",
+                                        title=f"アイキャッチ {d['pref']}")
+                media_id = media["id"]
+                e["eyecatch_media_id"] = media_id
+            except Exception as ex:  # 画像は無くても下書きは作る（確認時に気づける）
+                problems.append(f"{e['pref']}: アイキャッチを設定できませんでした（{ex}）")
         existing = wp.find_post_by_slug(e["slug"])
         body = {"title": art["title"], "slug": art["slug"], "content": art["content"],
                 "excerpt": art["excerpt"], "status": "draft", "categories": cats}
+        if media_id:
+            body["featured_media"] = media_id
         if existing:
             if existing["id"] != e.get("post_id") or existing["status"] not in ("draft", "pending"):
                 problems.append(f"{e['pref']}: 同じスラッグの記事が既にあります（ID {existing['id']}、"

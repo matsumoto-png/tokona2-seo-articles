@@ -116,6 +116,24 @@ class WP:
     def update_post(self, post_id: int, body: dict):
         return self.request("POST", f"/wp/v2/posts/{post_id}", body=body)
 
+    def upload_media(self, data: bytes, filename: str, alt: str, title: str) -> dict:
+        """画像をメディアライブラリに上げる。"""
+        if not (self.user and self.app_password):
+            raise WPError("WP_USER / WP_APP_PASSWORD が設定されていません")
+        token = base64.b64encode(f"{self.user}:{self.app_password}".encode()).decode()
+        ctype = "image/png" if filename.endswith(".png") else "image/jpeg"
+        req = urllib.request.Request(self._url("/wp/v2/media"), data=data, method="POST", headers={
+            "Authorization": f"Basic {token}", "Content-Type": ctype,
+            "Content-Disposition": f'attachment; filename="{filename}"',
+            "Accept": "application/json", "User-Agent": "tokona2-seo-articles/1.0"})
+        try:
+            with urllib.request.urlopen(req, timeout=120) as r:
+                media = json.loads(r.read().decode("utf-8"))
+        except urllib.error.HTTPError as e:
+            raise WPError(f"画像のアップロード失敗 HTTP {e.code}: {e.read().decode('utf-8','replace')[:300]}") from None
+        self.request("POST", f"/wp/v2/media/{media['id']}", body={"alt_text": alt, "title": title})
+        return media
+
     def public_post(self, slug: str):
         res = self.request("GET", "/wp/v2/posts", {"slug": slug}, auth=False)
         return res[0] if res else None

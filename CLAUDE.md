@@ -8,6 +8,10 @@ GitHub Actions のプログラムが行う。記事のHTMLを Claude が直接�
 
 1. `data/queue.json` で status が `todo` のものを order 順に最大7件選ぶ
 2. 1県ずつ、下の「県データの作り方」に従って `data/prefs/<slug>.json` を作る
+   - アイキャッチ：Canvaのテンプレート（DAHEX5omU60、元デザインは編集しない）を `copy-design` で複製し、
+     文字の県名だけを `find_and_replace_text` で差し替え、タイトルを「アイキャッチ_<県名>_<slug>」にして保存。
+     ほかの要素（位置・色・サイズ・ロゴ）は変えない。保存後のサムネイルで県名と改行位置を目で確認してから
+     PNG（1280×720）で書き出し、そのURLを `eyecatch_url` に入れる（URLは時間で切れるので、push の直前に書き出す）
 3. `cd scripts && python article.py ../data/prefs/<slug>.json` を実行し、OK になるまで直す
    （NG のまま push しない。直せない県は status を `blocked`、note に理由を書いて飛ばす）
 4. OK の県だけ queue.json の status を `ready` にする
