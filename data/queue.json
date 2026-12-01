@@ -19,64 +19,71 @@
       "order": 2,
       "pref": "滋賀県",
       "slug": "shiga-hotelcleaning",
-      "status": "todo",
+      "status": "ready",
       "post_id": null,
       "publish_date": null,
-      "note": ""
+      "note": "",
+      "eyecatch_design_id": "DAHccdo5uek"
     },
     {
       "order": 3,
       "pref": "京都府",
       "slug": "kyoto-hotelcleaning",
-      "status": "todo",
+      "status": "ready",
       "post_id": null,
       "publish_date": null,
-      "note": ""
+      "note": "",
+      "eyecatch_design_id": "DAHccTeCeZA"
     },
     {
       "order": 4,
       "pref": "兵庫県",
       "slug": "hyogo-hotelcleaning",
-      "status": "todo",
+      "status": "ready",
       "post_id": null,
       "publish_date": null,
-      "note": ""
+      "note": "",
+      "eyecatch_design_id": "DAHccfzeHMU"
     },
     {
       "order": 5,
       "pref": "奈良県",
       "slug": "nara-hotelcleaning",
-      "status": "todo",
+      "status": "ready",
       "post_id": null,
       "publish_date": null,
-      "note": ""
+      "note": "",
+      "eyecatch_design_id": "DAHccd5kKa8"
     },
     {
       "order": 6,
       "pref": "和歌山県",
       "slug": "wakayama-hotelcleaning",
-      "status": "todo",
+      "status": "ready",
       "post_id": null,
       "publish_date": null,
-      "note": ""
+      "note": "",
+      "eyecatch_design_id": "DAHccStNMK0"
     },
     {
       "order": 7,
       "pref": "鳥取県",
       "slug": "tottori-hotelcleaning",
-      "status": "todo",
+      "status": "ready",
       "post_id": null,
       "publish_date": null,
-      "note": ""
+      "note": "",
+      "eyecatch_design_id": "DAHccXJV3iw"
     },
     {
       "order": 8,
       "pref": "島根県",
       "slug": "shimane-hotelcleaning",
-      "status": "todo",
+      "status": "ready",
       "post_id": null,
       "publish_date": null,
-      "note": ""
+      "note": "",
+      "eyecatch_design_id": "DAHccf1mW2Y"
     },
     {
       "order": 9,

@@ -1,0 +1,127 @@
+{
+  "_説明": "県データの数値の出典（2026-12-01に原典PDFを開いて確認）。毎週の作業ではここの値を使い、新しい年の確定値が出たら原典を開いて更新する。",
+  "population_source": {
+    "source": "総務省統計局「令和7年国勢調査 人口等基本集計」",
+    "year": "2025年10月1日現在",
+    "url": "https://www.stat.go.jp/data/kokusei/2025/kekka/pdf/outline_01.pdf",
+    "table": "表Ⅰ－２－１ 都道府県別人口、人口増減及び人口密度"
+  },
+  "lodging_source": {
+    "source": "観光庁「宿泊旅行統計調査」",
+    "year": "2025年確定値",
+    "url": "https://www.mlit.go.jp/kankocho/content/002026763.pdf",
+    "table": "都道府県別延べ宿泊者数（2025年1月～12月（確定値））と2019年比及び前年比（日本人・外国人の合計）"
+  },
+  "prefectures": {
+    "三重県": {
+      "population": 1693225,
+      "lodging": 9368570,
+      "lodging_yoy": "+11.9%"
+    },
+    "滋賀県": {
+      "population": 1392008,
+      "lodging": 4833790,
+      "lodging_yoy": "-1.3%"
+    },
+    "京都府": {
+      "population": 2500173,
+      "lodging": 33157290,
+      "lodging_yoy": "-3.1%"
+    },
+    "兵庫県": {
+      "population": 5317792,
+      "lodging": 16395830,
+      "lodging_yoy": "-0.7%"
+    },
+    "奈良県": {
+      "population": 1268181,
+      "lodging": 3177210,
+      "lodging_yoy": "+12.1%"
+    },
+    "和歌山県": {
+      "population": 863757,
+      "lodging": 4955910,
+      "lodging_yoy": "-1.1%"
+    },
+    "鳥取県": {
+      "population": 523073,
+      "lodging": 2571870,
+      "lodging_yoy": "-1.1%"
+    },
+    "島根県": {
+      "population": 628887,
+      "lodging": 3428130,
+      "lodging_yoy": "-0.5%"
+    },
+    "岡山県": {
+      "population": 1807160,
+      "lodging": 5845080,
+      "lodging_yoy": "+1.1%"
+    },
+    "広島県": {
+      "population": 2682786,
+      "lodging": 11631520,
+      "lodging_yoy": "-3.7%"
+    },
+    "山口県": {
+      "population": 1262770,
+      "lodging": 3716360,
+      "lodging_yoy": "-1.8%"
+    },
+    "徳島県": {
+      "population": 674790,
+      "lodging": 2663200,
+      "lodging_yoy": "+4.9%"
+    },
+    "香川県": {
+      "population": 906828,
+      "lodging": 4931700,
+      "lodging_yoy": "+3.9%"
+    },
+    "愛媛県": {
+      "population": 1259907,
+      "lodging": 4363300,
+      "lodging_yoy": "-0.2%"
+    },
+    "高知県": {
+      "population": 642836,
+      "lodging": 2813230,
+      "lodging_yoy": "-3.7%"
+    },
+    "福岡県": {
+      "population": 5077785,
+      "lodging": 25483210,
+      "lodging_yoy": "+6.4%"
+    },
+    "佐賀県": {
+      "population": 780675,
+      "lodging": 2356860,
+      "lodging_yoy": "+0.5%"
+    },
+    "長崎県": {
+      "population": 1232040,
+      "lodging": 7657250,
+      "lodging_yoy": "+0.3%"
+    },
+    "熊本県": {
+      "population": 1677302,
+      "lodging": 8437520,
+      "lodging_yoy": "+4.4%"
+    },
+    "大分県": {
+      "population": 1076353,
+      "lodging": 8128890,
+      "lodging_yoy": "-2.4%"
+    },
+    "宮崎県": {
+      "population": 1017628,
+      "lodging": 3887670,
+      "lodging_yoy": "+7.7%"
+    },
+    "鹿児島県": {
+      "population": 1511783,
+      "lodging": 8452460,
+      "lodging_yoy": "+0.9%"
+    }
+  }
+}
