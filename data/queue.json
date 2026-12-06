@@ -110,64 +110,71 @@
       "order": 9,
       "pref": "岡山県",
       "slug": "okayama-hotelcleaning",
-      "status": "todo",
+      "status": "ready",
       "post_id": null,
       "publish_date": null,
-      "note": ""
+      "note": "",
+      "eyecatch_design_id": "DAHc_SPsv6k"
     },
     {
       "order": 10,
       "pref": "広島県",
       "slug": "hiroshima-hotelcleaning",
-      "status": "todo",
+      "status": "ready",
       "post_id": null,
       "publish_date": null,
-      "note": ""
+      "note": "",
+      "eyecatch_design_id": "DAHc_Wa_pss"
     },
     {
       "order": 11,
       "pref": "山口県",
       "slug": "yamaguchi-hotelcleaning",
-      "status": "todo",
+      "status": "ready",
       "post_id": null,
       "publish_date": null,
-      "note": ""
+      "note": "",
+      "eyecatch_design_id": "DAHc_Xs08oQ"
     },
     {
       "order": 12,
       "pref": "徳島県",
       "slug": "tokushima-hotelcleaning",
-      "status": "todo",
+      "status": "ready",
       "post_id": null,
       "publish_date": null,
-      "note": ""
+      "note": "",
+      "eyecatch_design_id": "DAHc_XRC-7I"
     },
     {
       "order": 13,
       "pref": "香川県",
       "slug": "kagawa-hotelcleaning",
-      "status": "todo",
+      "status": "ready",
       "post_id": null,
       "publish_date": null,
-      "note": ""
+      "note": "",
+      "eyecatch_design_id": "DAHc_ZstdxY"
     },
     {
       "order": 14,
       "pref": "愛媛県",
       "slug": "ehime-hotelcleaning",
-      "status": "todo",
+      "status": "ready",
       "post_id": null,
       "publish_date": null,
-      "note": ""
+      "note": "",
+      "eyecatch_design_id": "DAHc_ToX-HY"
     },
     {
       "order": 15,
       "pref": "高知県",
       "slug": "kochi-hotelcleaning",
-      "status": "todo",
+      "status": "ready",
       "post_id": null,
       "publish_date": null,
-      "note": ""
+      "note": "",
+      "eyecatch_design_id": "DAHc_WM4pE8"
     },
     {
       "order": 16,
