@@ -110,14 +110,15 @@
       "order": 9,
       "pref": "岡山県",
       "slug": "okayama-hotelcleaning",
-      "status": "scheduled",
+      "status": "published",
       "post_id": 1240,
       "publish_date": "2026-12-08",
       "note": "",
       "eyecatch_design_id": "DAHc_SPsv6k",
       "eyecatch_media_id": 1239,
       "preview": "https://tokona2.com/?p=1240&preview=true",
-      "edit": "https://tokona2.com/wp-admin/post.php?post=1240&action=edit"
+      "edit": "https://tokona2.com/wp-admin/post.php?post=1240&action=edit",
+      "url": "https://tokona2.com/okayama-hotelcleaning"
     },
     {
       "order": 10,
