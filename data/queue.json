@@ -124,14 +124,15 @@
       "order": 10,
       "pref": "広島県",
       "slug": "hiroshima-hotelcleaning",
-      "status": "scheduled",
+      "status": "published",
       "post_id": 1242,
       "publish_date": "2026-12-09",
       "note": "",
       "eyecatch_design_id": "DAHc_Wa_pss",
       "eyecatch_media_id": 1241,
       "preview": "https://tokona2.com/?p=1242&preview=true",
-      "edit": "https://tokona2.com/wp-admin/post.php?post=1242&action=edit"
+      "edit": "https://tokona2.com/wp-admin/post.php?post=1242&action=edit",
+      "url": "https://tokona2.com/hiroshima-hotelcleaning"
     },
     {
       "order": 11,
