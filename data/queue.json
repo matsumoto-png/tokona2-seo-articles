@@ -138,14 +138,15 @@
       "order": 11,
       "pref": "山口県",
       "slug": "yamaguchi-hotelcleaning",
-      "status": "scheduled",
+      "status": "published",
       "post_id": 1244,
       "publish_date": "2026-12-10",
       "note": "",
       "eyecatch_design_id": "DAHc_Xs08oQ",
       "eyecatch_media_id": 1243,
       "preview": "https://tokona2.com/?p=1244&preview=true",
-      "edit": "https://tokona2.com/wp-admin/post.php?post=1244&action=edit"
+      "edit": "https://tokona2.com/wp-admin/post.php?post=1244&action=edit",
+      "url": "https://tokona2.com/yamaguchi-hotelcleaning"
     },
     {
       "order": 12,
