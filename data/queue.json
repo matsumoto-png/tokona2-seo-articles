@@ -152,14 +152,15 @@
       "order": 12,
       "pref": "徳島県",
       "slug": "tokushima-hotelcleaning",
-      "status": "scheduled",
+      "status": "published",
       "post_id": 1246,
       "publish_date": "2026-12-11",
       "note": "",
       "eyecatch_design_id": "DAHc_XRC-7I",
       "eyecatch_media_id": 1245,
       "preview": "https://tokona2.com/?p=1246&preview=true",
-      "edit": "https://tokona2.com/wp-admin/post.php?post=1246&action=edit"
+      "edit": "https://tokona2.com/wp-admin/post.php?post=1246&action=edit",
+      "url": "https://tokona2.com/tokushima-hotelcleaning"
     },
     {
       "order": 13,
