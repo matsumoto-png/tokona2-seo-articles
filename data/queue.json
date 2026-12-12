@@ -166,14 +166,15 @@
       "order": 13,
       "pref": "香川県",
       "slug": "kagawa-hotelcleaning",
-      "status": "scheduled",
+      "status": "published",
       "post_id": 1248,
       "publish_date": "2026-12-12",
       "note": "",
       "eyecatch_design_id": "DAHc_ZstdxY",
       "eyecatch_media_id": 1247,
       "preview": "https://tokona2.com/?p=1248&preview=true",
-      "edit": "https://tokona2.com/wp-admin/post.php?post=1248&action=edit"
+      "edit": "https://tokona2.com/wp-admin/post.php?post=1248&action=edit",
+      "url": "https://tokona2.com/kagawa-hotelcleaning"
     },
     {
       "order": 14,
