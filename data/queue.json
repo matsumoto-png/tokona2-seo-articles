@@ -207,71 +207,92 @@
       "order": 16,
       "pref": "福岡県",
       "slug": "fukuoka-hotelcleaning",
-      "status": "ready",
-      "post_id": null,
+      "status": "draft",
+      "post_id": 1263,
       "publish_date": null,
       "note": "",
-      "eyecatch_design_id": "DAHdpZ3cv1U"
+      "eyecatch_design_id": "DAHdpZ3cv1U",
+      "eyecatch_media_id": 1262,
+      "preview": "https://tokona2.com/?p=1263&preview=true",
+      "edit": "https://tokona2.com/wp-admin/post.php?post=1263&action=edit"
     },
     {
       "order": 17,
       "pref": "佐賀県",
       "slug": "saga-hotelcleaning",
-      "status": "ready",
-      "post_id": null,
+      "status": "draft",
+      "post_id": 1265,
       "publish_date": null,
       "note": "",
-      "eyecatch_design_id": "DAHdpUbYyyc"
+      "eyecatch_design_id": "DAHdpUbYyyc",
+      "eyecatch_media_id": 1264,
+      "preview": "https://tokona2.com/?p=1265&preview=true",
+      "edit": "https://tokona2.com/wp-admin/post.php?post=1265&action=edit"
     },
     {
       "order": 18,
       "pref": "長崎県",
       "slug": "nagasaki-hotelcleaning",
-      "status": "ready",
-      "post_id": null,
+      "status": "draft",
+      "post_id": 1267,
       "publish_date": null,
       "note": "",
-      "eyecatch_design_id": "DAHdpVDj_R4"
+      "eyecatch_design_id": "DAHdpVDj_R4",
+      "eyecatch_media_id": 1266,
+      "preview": "https://tokona2.com/?p=1267&preview=true",
+      "edit": "https://tokona2.com/wp-admin/post.php?post=1267&action=edit"
     },
     {
       "order": 19,
       "pref": "熊本県",
       "slug": "kumamoto-hotelcleaning",
-      "status": "ready",
-      "post_id": null,
+      "status": "draft",
+      "post_id": 1269,
       "publish_date": null,
       "note": "",
-      "eyecatch_design_id": "DAHdpajXX1A"
+      "eyecatch_design_id": "DAHdpajXX1A",
+      "eyecatch_media_id": 1268,
+      "preview": "https://tokona2.com/?p=1269&preview=true",
+      "edit": "https://tokona2.com/wp-admin/post.php?post=1269&action=edit"
     },
     {
       "order": 20,
       "pref": "大分県",
       "slug": "oita-hotelcleaning",
-      "status": "ready",
-      "post_id": null,
+      "status": "draft",
+      "post_id": 1271,
       "publish_date": null,
       "note": "",
-      "eyecatch_design_id": "DAHdpRpbmWM"
+      "eyecatch_design_id": "DAHdpRpbmWM",
+      "eyecatch_media_id": 1270,
+      "preview": "https://tokona2.com/?p=1271&preview=true",
+      "edit": "https://tokona2.com/wp-admin/post.php?post=1271&action=edit"
     },
     {
       "order": 21,
       "pref": "宮崎県",
       "slug": "miyazaki-hotelcleaning",
-      "status": "ready",
-      "post_id": null,
+      "status": "draft",
+      "post_id": 1273,
       "publish_date": null,
       "note": "",
-      "eyecatch_design_id": "DAHdpa79e38"
+      "eyecatch_design_id": "DAHdpa79e38",
+      "eyecatch_media_id": 1272,
+      "preview": "https://tokona2.com/?p=1273&preview=true",
+      "edit": "https://tokona2.com/wp-admin/post.php?post=1273&action=edit"
     },
     {
       "order": 22,
       "pref": "鹿児島県",
       "slug": "kagoshima-hotelcleaning",
-      "status": "ready",
-      "post_id": null,
+      "status": "draft",
+      "post_id": 1275,
       "publish_date": null,
       "note": "",
-      "eyecatch_design_id": "DAHdpTavqX8"
+      "eyecatch_design_id": "DAHdpTavqX8",
+      "eyecatch_media_id": 1274,
+      "preview": "https://tokona2.com/?p=1275&preview=true",
+      "edit": "https://tokona2.com/wp-admin/post.php?post=1275&action=edit"
     }
   ]
 }
