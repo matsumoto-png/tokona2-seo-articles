@@ -207,64 +207,71 @@
       "order": 16,
       "pref": "福岡県",
       "slug": "fukuoka-hotelcleaning",
-      "status": "todo",
+      "status": "ready",
       "post_id": null,
       "publish_date": null,
-      "note": ""
+      "note": "",
+      "eyecatch_design_id": "DAHdpZ3cv1U"
     },
     {
       "order": 17,
       "pref": "佐賀県",
       "slug": "saga-hotelcleaning",
-      "status": "todo",
+      "status": "ready",
       "post_id": null,
       "publish_date": null,
-      "note": ""
+      "note": "",
+      "eyecatch_design_id": "DAHdpUbYyyc"
     },
     {
       "order": 18,
       "pref": "長崎県",
       "slug": "nagasaki-hotelcleaning",
-      "status": "todo",
+      "status": "ready",
       "post_id": null,
       "publish_date": null,
-      "note": ""
+      "note": "",
+      "eyecatch_design_id": "DAHdpVDj_R4"
     },
     {
       "order": 19,
       "pref": "熊本県",
       "slug": "kumamoto-hotelcleaning",
-      "status": "todo",
+      "status": "ready",
       "post_id": null,
       "publish_date": null,
-      "note": ""
+      "note": "",
+      "eyecatch_design_id": "DAHdpajXX1A"
     },
     {
       "order": 20,
       "pref": "大分県",
       "slug": "oita-hotelcleaning",
-      "status": "todo",
+      "status": "ready",
       "post_id": null,
       "publish_date": null,
-      "note": ""
+      "note": "",
+      "eyecatch_design_id": "DAHdpRpbmWM"
     },
     {
       "order": 21,
       "pref": "宮崎県",
       "slug": "miyazaki-hotelcleaning",
-      "status": "todo",
+      "status": "ready",
       "post_id": null,
       "publish_date": null,
-      "note": ""
+      "note": "",
+      "eyecatch_design_id": "DAHdpa79e38"
     },
     {
       "order": 22,
       "pref": "鹿児島県",
       "slug": "kagoshima-hotelcleaning",
-      "status": "todo",
+      "status": "ready",
       "post_id": null,
       "publish_date": null,
-      "note": ""
+      "note": "",
+      "eyecatch_design_id": "DAHdpTavqX8"
     }
   ]
 }
