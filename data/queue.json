@@ -194,14 +194,15 @@
       "order": 15,
       "pref": "高知県",
       "slug": "kochi-hotelcleaning",
-      "status": "scheduled",
+      "status": "published",
       "post_id": 1252,
       "publish_date": "2026-12-14",
       "note": "",
       "eyecatch_design_id": "DAHc_WM4pE8",
       "eyecatch_media_id": 1251,
       "preview": "https://tokona2.com/?p=1252&preview=true",
-      "edit": "https://tokona2.com/wp-admin/post.php?post=1252&action=edit"
+      "edit": "https://tokona2.com/wp-admin/post.php?post=1252&action=edit",
+      "url": "https://tokona2.com/kochi-hotelcleaning"
     },
     {
       "order": 16,
