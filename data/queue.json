@@ -208,14 +208,15 @@
       "order": 16,
       "pref": "福岡県",
       "slug": "fukuoka-hotelcleaning",
-      "status": "scheduled",
+      "status": "published",
       "post_id": 1263,
       "publish_date": "2026-12-16",
       "note": "",
       "eyecatch_design_id": "DAHdpZ3cv1U",
       "eyecatch_media_id": 1262,
       "preview": "https://tokona2.com/?p=1263&preview=true",
-      "edit": "https://tokona2.com/wp-admin/post.php?post=1263&action=edit"
+      "edit": "https://tokona2.com/wp-admin/post.php?post=1263&action=edit",
+      "url": "https://tokona2.com/fukuoka-hotelcleaning"
     },
     {
       "order": 17,
