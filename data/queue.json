@@ -222,14 +222,15 @@
       "order": 17,
       "pref": "佐賀県",
       "slug": "saga-hotelcleaning",
-      "status": "scheduled",
+      "status": "published",
       "post_id": 1265,
       "publish_date": "2026-12-17",
       "note": "",
       "eyecatch_design_id": "DAHdpUbYyyc",
       "eyecatch_media_id": 1264,
       "preview": "https://tokona2.com/?p=1265&preview=true",
-      "edit": "https://tokona2.com/wp-admin/post.php?post=1265&action=edit"
+      "edit": "https://tokona2.com/wp-admin/post.php?post=1265&action=edit",
+      "url": "https://tokona2.com/saga-hotelcleaning"
     },
     {
       "order": 18,
