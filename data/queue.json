@@ -236,14 +236,15 @@
       "order": 18,
       "pref": "長崎県",
       "slug": "nagasaki-hotelcleaning",
-      "status": "scheduled",
+      "status": "published",
       "post_id": 1267,
       "publish_date": "2026-12-18",
       "note": "",
       "eyecatch_design_id": "DAHdpVDj_R4",
       "eyecatch_media_id": 1266,
       "preview": "https://tokona2.com/?p=1267&preview=true",
-      "edit": "https://tokona2.com/wp-admin/post.php?post=1267&action=edit"
+      "edit": "https://tokona2.com/wp-admin/post.php?post=1267&action=edit",
+      "url": "https://tokona2.com/nagasaki-hotelcleaning"
     },
     {
       "order": 19,
