@@ -264,14 +264,15 @@
       "order": 20,
       "pref": "大分県",
       "slug": "oita-hotelcleaning",
-      "status": "scheduled",
+      "status": "published",
       "post_id": 1271,
       "publish_date": "2026-12-20",
       "note": "",
       "eyecatch_design_id": "DAHdpRpbmWM",
       "eyecatch_media_id": 1270,
       "preview": "https://tokona2.com/?p=1271&preview=true",
-      "edit": "https://tokona2.com/wp-admin/post.php?post=1271&action=edit"
+      "edit": "https://tokona2.com/wp-admin/post.php?post=1271&action=edit",
+      "url": "https://tokona2.com/oita-hotelcleaning"
     },
     {
       "order": 21,
