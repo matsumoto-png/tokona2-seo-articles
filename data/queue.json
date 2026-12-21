@@ -278,14 +278,15 @@
       "order": 21,
       "pref": "宮崎県",
       "slug": "miyazaki-hotelcleaning",
-      "status": "scheduled",
+      "status": "published",
       "post_id": 1273,
       "publish_date": "2026-12-21",
       "note": "",
       "eyecatch_design_id": "DAHdpa79e38",
       "eyecatch_media_id": 1272,
       "preview": "https://tokona2.com/?p=1273&preview=true",
-      "edit": "https://tokona2.com/wp-admin/post.php?post=1273&action=edit"
+      "edit": "https://tokona2.com/wp-admin/post.php?post=1273&action=edit",
+      "url": "https://tokona2.com/miyazaki-hotelcleaning"
     },
     {
       "order": 22,
