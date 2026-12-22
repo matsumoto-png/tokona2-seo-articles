@@ -292,14 +292,15 @@
       "order": 22,
       "pref": "鹿児島県",
       "slug": "kagoshima-hotelcleaning",
-      "status": "scheduled",
+      "status": "published",
       "post_id": 1275,
       "publish_date": "2026-12-22",
       "note": "",
       "eyecatch_design_id": "DAHdpTavqX8",
       "eyecatch_media_id": 1274,
       "preview": "https://tokona2.com/?p=1275&preview=true",
-      "edit": "https://tokona2.com/wp-admin/post.php?post=1275&action=edit"
+      "edit": "https://tokona2.com/wp-admin/post.php?post=1275&action=edit",
+      "url": "https://tokona2.com/kagoshima-hotelcleaning"
     }
   ]
 }
